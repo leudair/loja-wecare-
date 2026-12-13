@@ -445,6 +445,9 @@ header.wrap{position:relative}
 html[lang^="es"] .vh2{font-size:max(12px,5.3cqw)!important;white-space:nowrap}
 @media (max-width:639px){#vbanner{display:none}}
 @media (min-width:640px){.vbm{display:none}}
+/*v34-nav-sem-plataformas: botoes de rede escondidos (continuam existindo para os botoes da secao Monte seu pacote). Para voltar, apagar as 2 linhas abaixo*/
+#navp .navs{min-height:64px}
+#navp .navs button[data-p]{position:absolute!important;visibility:hidden!important;width:0!important;height:0!important;overflow:hidden;pointer-events:none}
 /*v33-monte*/
 #monte .ms{container-type:inline-size;max-width:560px;margin:0 auto;position:relative}
 #monte .ms *{box-sizing:border-box}
