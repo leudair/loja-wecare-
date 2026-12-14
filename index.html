@@ -1559,16 +1559,30 @@ function rxForm(){
   if(u.replace("@","").length<2){$("rx_e").textContent=L3(T.e1);return}
   if(w.length<10){$("rx_e").textContent=L3(T.e2);return}
   if(u.charAt(0)!=="@")u="@"+u;
-  rxLoad(u)}
+  rxLoad(u,w)}
 }
-function rxLoad(u){
- rxMount(rxHead("Raio-X WeCare")+'<div style="text-align:center;padding:50px 0 40px"><div class="fl2 d3" style="font-family:Cinzel,serif;font-weight:700;font-size:20px;color:var(--gd)">Analisando '+esc(u)+'</div><p style="color:var(--mut);font-size:13px;margin:12px 0 0">Só um instante.</p></div>');
- setTimeout(function(){rxResult(u)},1500)}
-function rxResult(u){
+function rxLoad(u,w){
+ rxMount(rxHead("Raio-X WeCare")+'<div style="text-align:center;padding:50px 0 40px"><div class="fl2 d3" style="font-family:Cinzel,serif;font-weight:700;font-size:20px;color:var(--gd)">Analisando '+esc(u)+'</div><p style="color:var(--mut);font-size:13px;margin:12px 0 0">Buscando os dados reais do seu perfil. Pode levar até 1 minuto.</p></div>');
+ var x=new XMLHttpRequest();x.open("POST",API.replace("loja-api","loja-raiox"),true);x.setRequestHeader("Content-Type","application/json");x.timeout=90000;
+ var feito=false;function fim(st,r){if(feito)return;feito=true;if(r&&r.ok)rxResult(u,r);else rxErro(u,w,(r&&r.msg)?r.msg:"Não deu para analisar agora. Tente de novo em instantes.")}
+ x.onreadystatechange=function(){if(x.readyState!==4)return;var r=null;try{r=JSON.parse(x.responseText)}catch(e){}fim(x.status,r)};
+ x.ontimeout=function(){fim(0,null)};x.onerror=function(){fim(0,null)};
+ x.send(JSON.stringify({perfil:u,whatsapp:w,device_id:devId()}))}
+function rxErro(u,w,msg){
+ rxMount(rxHead("Raio-X WeCare")+'<h2 class="ttl" style="font-size:24px;margin-top:10px">Não foi possível analisar</h2><p style="color:var(--soft);font-size:14px;line-height:1.5;margin:12px 0 0">'+esc(msg)+'</p><button type="button" id="rx_again" class="btn red" style="width:100%;color:#fff;padding:15px;margin-top:20px">Tentar outro @</button><button type="button" id="rx_prof" class="btn" style="width:100%;border:1px solid var(--gd);color:var(--wh);padding:14px;margin-top:10px;font-weight:600;background:transparent">Ver o Raio-X Profundo</button>');
+ $("rx_again").onclick=function(){rxForm()};$("rx_prof").onclick=function(){hideOv("rx");openRp()}}
+function rxResult(u,r){
+ var f=function(n){return n===null||n===undefined?"—":Number(n).toLocaleString("pt-BR")};
+ var eng=(r.engajamento_pct===null||r.engajamento_pct===undefined)?"—":String(r.engajamento_pct).replace(".",",")+"%";
+ var alc=(r.alcance_pct===null||r.alcance_pct===undefined)?"—":r.alcance_pct+"%";
+ var com=(r.media_comentarios===null||r.media_comentarios===undefined)?"—":String(r.media_comentarios).replace(".",",");
+ var ln=function(a,b,l){return '<div class="row" style="grid-template-columns:1fr auto'+(l?';border-bottom:0':'')+'"><div class="q">'+a+'</div><div class="p"'+(l?' style="color:var(--redhi)"':'')+'>'+b+'</div></div>'};
+ var cb=r.combo||{nome:"Combo Start",preco:97};
  rxMount(rxHead("Raio-X WeCare")+'<h2 class="ttl" style="font-size:24px;margin-top:10px">Raio-X de '+esc(u)+'</h2>'+
- '<div class="frame" style="margin-top:16px;padding:16px;background:var(--panel)"><div class="row" style="grid-template-columns:1fr auto"><div class="q">Seguidores</div><div class="p">—</div></div><div class="row" style="grid-template-columns:1fr auto"><div class="q">Engajamento</div><div class="p">—</div></div><div class="row" style="grid-template-columns:1fr auto;border-bottom:0"><div class="q">Combo indicado</div><div class="p" style="color:var(--redhi)">Combo Start</div></div></div>'+
- '<p style="font-size:11px;color:var(--mut2);margin:10px 0 0">Demonstração visual. A análise real usará os dados do seu perfil e a arte do Raio-X já aprovada.</p>'+
- '<div class="frame" style="margin-top:18px;padding:18px;background:var(--panel);text-align:center"><div class="eyebrow" style="color:var(--gd)">Um presente</div><div style="font-weight:600;margin-top:6px">Raspe e libere o seu cupom</div><div id="scw" style="position:relative;width:260px;max-width:100%;height:110px;margin:14px auto 0;border-radius:8px;overflow:hidden"><div id="scp" style="position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--panel2);border:1px solid var(--gd)"><div style="font-family:Cinzel,serif;font-weight:700;font-size:22px;color:var(--gd)">-[X]%</div><div style="font-size:12px;color:var(--soft);margin-top:2px">WECARE-DEMO</div></div><canvas id="scc" width="260" height="110" style="position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;cursor:pointer"></canvas></div><div id="scm" style="font-size:11px;color:var(--mut2);margin-top:10px">Cupom de demonstração. O cupom real será gerado no servidor, ligado ao seu WhatsApp, com validade e uso único.</div></div>'+
+ '<div class="frame" style="margin-top:16px;padding:16px;background:var(--panel)">'+ln("Seguidores",f(r.seguidores))+ln("Visualizações por Reels (média)",f(r.media_views))+ln("Curtidas por post (média)",f(r.media_curtidas))+ln("Comentários por post (média)",com)+ln("Alcance dos Reels sobre os seguidores",alc)+ln("Engajamento",eng)+ln("Combo indicado",esc(cb.nome)+' · R$ '+cb.preco+',00',true)+'</div>'+
+ '<p style="font-size:11px;color:var(--mut2);margin:10px 0 0">Dados reais e públicos do seu perfil, com base nos últimos Reels e posts. O combo indicado considera o tamanho da sua base de seguidores.</p>'+
+ '<div class="frame" style="margin-top:18px;padding:18px;background:var(--panel);text-align:center"><div class="eyebrow" style="color:var(--gd)">Um presente</div>'+
+'<div style="font-weight:600;margin-top:6px">Raspe e libere o seu cupom</div><div id="scw" style="position:relative;width:260px;max-width:100%;height:110px;margin:14px auto 0;border-radius:8px;overflow:hidden"><div id="scp" style="position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--panel2);border:1px solid var(--gd)"><div style="font-family:Cinzel,serif;font-weight:700;font-size:22px;color:var(--gd)">-[X]%</div><div style="font-size:12px;color:var(--soft);margin-top:2px">WECARE-DEMO</div></div><canvas id="scc" width="260" height="110" style="position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;cursor:pointer"></canvas></div><div id="scm" style="font-size:11px;color:var(--mut2);margin-top:10px">Cupom de demonstração. O cupom real será gerado no servidor, ligado ao seu WhatsApp, com validade e uso único.</div></div>'+
  '<button type="button" id="rx_rp" class="btn" style="width:100%;border:1px solid var(--gd);color:var(--wh);padding:14px;margin-top:16px;font-weight:600;background:transparent">Quero o Raio-X Profundo</button>'+
  '<a href="#combos" id="rx_cb" class="btn red" style="color:#fff;padding:15px;margin-top:10px">Ver o combo indicado</a>');
  $("rx_rp").onclick=function(){hideOv("rx");openRp()};$("rx_cb").onclick=function(){hideOv("rx")};
