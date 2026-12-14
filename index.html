@@ -1058,38 +1058,42 @@ html[lang^="en"] .vmx .t-pt,html[lang^="es"] .vmx .t-pt,html:not([lang^="es"]) .
 .ftc .fp.a2{grid-column:3;justify-self:start;left:auto;width:auto;font-size:13px;font-weight:600;gap:9px}
 .ftc .fcp{position:static;grid-column:1/-1;margin-top:14px;font:400 12px/1.7 Inter,sans-serif}
 }
-/*v59-desktop*/
+/*v60-desktop*/
 #dskw{display:none}
+#dkcred{display:none}
 @media (min-width:1100px){
 .hb-bd{width:min(330px,100%);margin-top:6px}
 .hb-bd span{font-size:15px}
-.hb-ti{width:min(700px,100%);-webkit-filter:hue-rotate(48deg) saturate(.92) brightness(1.28) drop-shadow(0 0 12px rgba(235,185,80,.4));filter:hue-rotate(48deg) saturate(.92) brightness(1.28) drop-shadow(0 0 12px rgba(235,185,80,.4))}
+.hb-ti{width:min(700px,100%);-webkit-filter:grayscale(1) brightness(4.5) drop-shadow(0 0 10px rgba(255,255,255,.25));filter:grayscale(1) brightness(4.5) drop-shadow(0 0 10px rgba(255,255,255,.25))}
 .hb-s{max-width:640px;font-size:19px;margin-top:14px}
 .hb-bt{max-width:520px;margin-top:16px}
 .hb-b span{font-size:16px}
 .hb-f{font-size:13px;margin-top:10px}
-#monte #tblbox{display:none!important}
-#dskw{display:block;padding-top:10px;padding-bottom:30px}
+#monte #tblbox .mrb,#monte #tblbox #subs{display:none!important}
+#dskw{display:block;padding-top:0;padding-bottom:30px}
 .nosoon #dskw{display:none!important}
-#dskw .dkt{display:flex;justify-content:center;gap:12px;margin:6px 0 24px}
-#dskw .dkb{font:700 15px/1 Inter,sans-serif;color:#f4ead0;padding:14px 26px;border-radius:999px;border:1.5px solid rgba(217,169,71,.55);background:linear-gradient(180deg,#26211f,#151213);cursor:pointer}
-#dskw .dkb:hover{border-color:#e6c978}
-#dskw .dkb.on{color:#fff;background:linear-gradient(180deg,#e0303d,#a3141f);border-color:#ff6a74;box-shadow:0 0 16px rgba(230,40,55,.45)}
-#dskw .dkg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:22px;align-items:start}
-#dskw .dkc{position:relative;border:1.5px solid rgba(217,169,71,.5);border-radius:18px;padding:24px 20px 18px;background:linear-gradient(170deg,#1d1819 0%,#121011 60%,#0d0b0c 100%);box-shadow:0 14px 30px rgba(0,0,0,.45)}
-#dskw .dkc.rec{border-color:#ff4a58;box-shadow:0 0 22px rgba(255,50,65,.35),0 14px 30px rgba(0,0,0,.45)}
-#dskw .dkr{position:absolute;left:50%;top:-13px;transform:translateX(-50%);white-space:nowrap;font:800 11px/1 Inter,sans-serif;letter-spacing:.08em;color:#fff;padding:7px 14px;border-radius:999px;background:linear-gradient(180deg,#e0303d,#a3141f);border:1px solid #ff8a92}
-#dskw .dkn{font:700 22px/1.15 Cinzel,serif;text-align:center;text-transform:uppercase;background:linear-gradient(180deg,#fff0c4,#e0b256 65%,#b4852c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#e0b256;margin:0}
-#dskw .dkd{font:400 13px/1.5 Inter,sans-serif;color:#cfc8bd;text-align:center;margin:8px 0 16px;min-height:40px}
-#dskw .dkl{display:flex;flex-direction:column;gap:8px}
-#dskw .dkw{display:grid;grid-template-columns:minmax(0,1fr) auto 38px;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:11px;border:1px solid rgba(217,169,71,.25);background:rgba(255,255,255,.03)}
-#dskw .dkw.hl{border-color:#e6c978;background:linear-gradient(90deg,rgba(217,169,71,.16),rgba(217,169,71,.04));box-shadow:0 0 12px rgba(217,169,71,.22)}
-#dskw .dkq{font:800 18px/1.1 Inter,sans-serif;color:#f1d98f}
-#dskw .dkq small{display:block;font:500 11px/1.2 Inter,sans-serif;color:#b5ada0;margin-top:2px}
-#dskw .dkw.hl .dkq small{color:#e6c978}
-#dskw .dkp{font:800 17px/1 Inter,sans-serif;color:#fff;white-space:nowrap}
-#dskw .dkx{width:38px;height:34px;border-radius:9px;border:1px solid #ff6a74;background:linear-gradient(180deg,#e0303d,#a3141f);color:#fff;font:800 20px/1 Inter,sans-serif;cursor:pointer;padding:0}
-#dskw .dkx.fl{background:#1f8f4e;border-color:#53d08a}
+#dskw .dkg{display:flex;justify-content:center;align-items:flex-start;gap:14px}
+#dskw{max-width:1400px}
+#dskw .dkcol{flex:0 1 430px;min-width:0}
+#monte .mp{grid-template-columns:repeat(4,270px);column-gap:14px;justify-content:center;width:1140px;max-width:none;margin-left:calc(50% - 570px);margin-top:26px}
+#monte .mbn{margin-top:30px}
+#monte #tblbox{width:840px;max-width:none;margin-left:calc(50% - 420px)}
+#monte #tabs{flex-wrap:nowrap;justify-content:center}
+#dkpair{display:flex;justify-content:center;align-items:flex-start;gap:36px;max-width:1180px;margin:0 auto}
+#dkpair{align-items:stretch;gap:0}
+#dkpair>section{flex:0 0 520px;width:520px;min-width:0;margin:0!important;padding-left:0;padding-right:0}
+#dkpair .ia2{max-width:none;aspect-ratio:1376/2310}
+#dkpair .rxc{max-width:none}
+#dkpair .dkdiv{flex:0 0 76px;position:relative}
+#dkpair .dkdiv::before{content:"";position:absolute;left:50%;top:6%;bottom:6%;width:2px;margin-left:-1px;background:linear-gradient(180deg,rgba(217,169,71,0),rgba(217,169,71,.85) 20%,rgba(217,169,71,.85) 80%,rgba(217,169,71,0))}
+#dkpair .dkdiv::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;transform:rotate(45deg);background:linear-gradient(135deg,#ffe9a8,#c9962f);box-shadow:0 0 14px rgba(230,180,70,.7)}
+#credib{display:none}
+#dkcred{display:block;max-width:1180px;margin:0 auto;padding:10px 0 0}
+#dkcred .dkc1{display:flex;justify-content:center;margin-bottom:6px}
+#dkcred .dkc2{display:flex;justify-content:center;align-items:center;gap:30px}
+#dkcred .w{position:relative;overflow:hidden;flex:0 0 auto}
+#dkcred .w>.crc{position:relative;max-width:none!important;margin-top:0}
+.trust{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:1180px;margin-left:auto;margin-right:auto}
 }
 /*v57-blog-conteudo*/
 .bgm .bd h3{margin:4.4cqw 0 1.8cqw;font:700 4.1cqw/1.25 Inter,sans-serif;color:#ecc979;letter-spacing:.01em}
@@ -1171,7 +1175,7 @@ html[lang^="en"] .vmx .t-pt,html[lang^="es"] .vmx .t-pt,html:not([lang^="es"]) .
 <div id="rows"></div>
 <button id="more" class="btn" style="margin:14px auto 0;padding:10px 16px;font-size:13px;color:var(--wh);background:transparent;border:1px solid rgba(185,163,116,.45);display:none">Ver todas as quantidades</button></div>
 </div></div></section>
-<section id="dskw" class="wrap"><div class="dkt" id="dkt"></div><div class="dkg" id="dkg"></div></section>
+<section id="dskw" class="wrap"><div class="dkg" id="dkg"></div></section>
 
 <div style="height:14px"></div>
 <section id="assistente" class="wrap" style="padding-bottom:10px">
@@ -2028,27 +2032,60 @@ function aj(){if(q.matches){if(c.parentNode!==g)g.appendChild(c)}else if(c.paren
 aj();if(q.addEventListener)q.addEventListener("change",aj);else q.addListener(aj)})();
 </script>
 <script>
-/*v59-desktop*/
+/*v60-desktop*/
 (function(){
 if(typeof drawTable!=="function"||typeof DATA==="undefined")return;
 var mq=window.matchMedia("(min-width:1100px)");
-function hlf(tab,k,q){if(tab==="comentarios")return k==="pe"?q===100:q===200;if(tab==="views")return k==="re"?q===10000:k==="st"?q===5000:q===1000;if(tab==="curtidas")return q===1000;return(k==="org"&&q===1000)||(k==="br"&&q===3000)||(k==="mu"&&q===4000)}
+var old=drawTable,cols=[false,false,false];
+var MORE='margin:14px auto 0;padding:10px 16px;font-size:13px;color:var(--wh);background:transparent;border:1px solid rgba(185,163,116,.45);display:';
 function drawDsk(){
-var t=document.getElementById("dkt"),g=document.getElementById("dkg");if(!t||!g)return;
-var h="",i,j;
-for(i=0;i<TABS.length;i++)h+='<button type="button" class="dkb'+(TABS[i]===st.tab?" on":"")+'" data-k="'+TABS[i]+'">'+DATA[TABS[i]].nome+'</button>';
-t.innerHTML=h;
-var D=DATA[st.tab];g.style.setProperty("--n",D.subs.length);h="";
-for(i=0;i<D.subs.length;i++){var S=D.subs[i],rec=(i===0&&(st.tab==="seguidores"||st.tab==="curtidas"||st.tab==="comentarios"));
-h+='<div class="dkc'+(rec?" rec":"")+'">'+(rec?'<span class="dkr">\u2605 RECOMENDADO PREMIUM \u2605</span>':"")+'<h3 class="dkn">'+S.n+'</h3><p class="dkd">'+S.d+'</p><div class="dkl">';
-for(j=0;j<S.t.length;j++){var q=S.t[j][0],p=S.t[j][1],hl=hlf(st.tab,S.k,q);
-h+='<div class="dkw'+(hl?" hl":"")+'"><div class="dkq">'+num(q)+'<small>'+(hl?"\u2605 Mais pedido":(st.tab==="views"?S.u:DATA[st.tab].nome.toLowerCase()))+'</small></div><div class="dkp">'+br(p)+'</div><button type="button" class="dkx" data-i="'+i+'" data-j="'+j+'" aria-label="Adicionar">+</button></div>'}
-h+='</div></div>'}
+var g=document.getElementById("dkg");if(!g)return;
+var D=DATA[st.tab],n=D.subs.length,sv={s:st.sub,a:st.all},h="",i,parts=[];
+for(i=0;i<n;i++){st.sub=i;st.all=cols[i];old();
+ var m=document.getElementById("more");
+ parts.push({th:document.getElementById("tblbox").getAttribute("data-th")||"",t:document.getElementById("mtt").textContent,d:document.getElementById("desc").textContent,r:document.getElementById("rows").innerHTML,mv:m.style.display,mt:m.textContent})}
+st.sub=sv.s;st.all=sv.a;old();
+for(i=0;i<n;i++){var P=parts[i];
+ h+='<div class="dkcol"><div id="tblbox" data-th="'+P.th+'"><div class="mrb"><div id="mtt" class="mtt">'+P.t+'</div><div id="desc" style="font-size:13px;color:var(--mut);margin:4px 0 6px">'+P.d+'</div><div id="rows">'+P.r+'</div><button class="btn dkmore" data-c="'+i+'" style="'+MORE+P.mv+'">'+P.mt+'</button></div></div></div>'}
 g.innerHTML=h;
-var a=t.querySelectorAll(".dkb");for(i=0;i<a.length;i++)a[i].onclick=function(){st.tab=this.getAttribute("data-k");st.sub=0;st.all=false;drawTable()};
-a=g.querySelectorAll(".dkx");for(i=0;i<a.length;i++)a[i].onclick=function(){var S2=DATA[st.tab].subs[Number(this.getAttribute("data-i"))],r=S2.t[Number(this.getAttribute("data-j"))];add("u:"+st.tab+":"+S2.k+":"+r[0],num(r[0])+" "+S2.u,"Instagram \u00b7 "+DATA[st.tab].nome+" \u00b7 "+S2.n,r[1]);flash(this)}}
-var old=drawTable;drawTable=function(){old();drawDsk()};
+var a=g.querySelectorAll(".dkcol"),k;
+for(i=0;i<a.length;i++)(function(ci){
+ var S=D.subs[ci],tab=st.tab,pl=a[ci].querySelectorAll(".plus"),x;
+ for(x=0;x<pl.length;x++)pl[x].onclick=function(){var r=S.t[Number(this.getAttribute("data-i"))];add("u:"+tab+":"+S.k+":"+r[0],num(r[0])+" "+S.u,"Instagram · "+DATA[tab].nome+" · "+S.n,r[1]);flash(this)};
+ a[ci].querySelector(".dkmore").onclick=function(){cols[ci]=!cols[ci];drawDsk()}})(i)}
+drawTable=function(){cols=[false,false,false];old();drawDsk()};
+var q0=qvis;qvis=function(){if(!mq.matches)q0()};
 drawDsk();
+
+/* par Assistente + Raio-X */
+function pair(){
+ var A=document.getElementById("assistente"),B=document.getElementById("analise");if(!A||!B)return;
+ var w=document.getElementById("dkpair");
+ if(mq.matches){
+  if(!w){w=document.createElement("div");w.id="dkpair";w.pa=document.createComment("pa");w.pb=document.createComment("pb");
+   A.parentNode.insertBefore(w,A);A.parentNode.insertBefore(w.pa,w);B.parentNode.insertBefore(w.pb,B);var dv=document.createElement("div");dv.className="dkdiv";w.appendChild(A);w.appendChild(dv);w.appendChild(B);w.dv=dv}
+ }else if(w){w.pa.parentNode.insertBefore(A,w.pa);w.pb.parentNode.insertBefore(B,w.pb);w.removeChild(w.dv);w.parentNode.removeChild(w.pa);w.parentNode.removeChild(w.pb);w.parentNode.removeChild(w)}
+}
+/* credibilidade em linha */
+var W0=520;
+function win(src,x0,x1,y0,y1,pxw){
+ var d=document.createElement("div");d.className="w";d.style.width=pxw+"px";d.style.aspectRatio=(x1-x0)+"/"+(y1-y0);
+ var c=src.cloneNode(true),L=x1-x0;
+ var rm=c.querySelectorAll("button,.czhint,.sr,.cztip");for(var i=0;i<rm.length;i++)rm[i].parentNode.removeChild(rm[i]);
+ c.removeAttribute("id");c.style.width=(W0/L*100)+"%";c.style.marginLeft=(-x0/L*100)+"%";c.style.marginTop=(-y0/L*100)+"%";
+ d.appendChild(c);return d}
+function cred(){
+ var S=document.getElementById("credib"),box=document.getElementById("dkcred");if(!S)return;
+ if(mq.matches&&!box){
+  var src=S.querySelector(".crc");if(!src)return;
+  box=document.createElement("div");box.id="dkcred";
+  var r1=document.createElement("div");r1.className="dkc1";r1.appendChild(win(src,0,520,0,168,640));
+  var r2=document.createElement("div");r2.className="dkc2";
+  r2.appendChild(win(src,22,498,178,632,540));r2.appendChild(win(src,22,498,645,1014,540));
+  box.appendChild(r1);box.appendChild(r2);S.parentNode.insertBefore(box,S.nextSibling)}
+}
+function all(){pair();cred()}
+all();if(mq.addEventListener)mq.addEventListener("change",all);else mq.addListener(all);
 })();
 </script>
 </body></html>
