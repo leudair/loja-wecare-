@@ -1621,7 +1621,7 @@ if(location.hash==="#viral"){openViral()}
 
 /* ---------- Raio-X Profundo (página de venda) ---------- */
 function openRp(){var bk=$("rpback");if(bk){bk.style.display=window.RXU?"inline-block":"none";bk.onclick=function(){hideOv("rp");if(window.RXU){rxResult(window.RXU[0],window.RXU[1]);showOv("rx")}}}showOv("rp");$("rp").scrollTop=0}
-$q("#rp .in .xc").onclick=function(){hideOv("rp")};
+$q("#rp .xc").onclick=function(){hideOv("rp")};
 
 /* ---------- Raio-X grátis e pacote com a IA ---------- */
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
