@@ -1324,7 +1324,7 @@ function fbt(){try{if(window.fbq)fbq.apply(null,arguments)}catch(e){}}
 <div id="cartbar" class="red"><span id="cb1">0 itens</span><span id="cb2">Ver carrinho</span></div>
 <div id="sheet"><div class="in">
 <div style="display:flex;justify-content:space-between;align-items:center"><div class="ttl" style="font-size:22px">Seu carrinho</div><button id="close" style="background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer">×</button></div>
-<div id="items" style="margin-top:8px"></div>
+<div id="items" style="margin-top:8px"></div><div id="bonusbx" style="display:none"></div>
 <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:16px"><span style="color:var(--mut)">Total</span><span id="total" style="font-size:28px;font-weight:700">R$ 0,00</span></div>
 <div id="nota" style="font-size:12px;color:var(--mut);margin-top:6px"></div>
 <a href="#" id="finalizar" class="btn red" style="color:#fff;padding:15px;margin-top:16px">Finalizar compra (cadastro e Pix)</a>
@@ -1488,7 +1488,13 @@ function upd(){
  for(i=0;i<cart.length;i++){msg+=encodeURIComponent("- "+(cart[i].qtd>1?cart[i].qtd+" x ":"")+cart[i].title+(cart[i].price===null?"":" ("+br(cart[i].price*cart[i].qtd)+")"))+"%0A"}
  msg+=encodeURIComponent("Total: "+br(T0.t));
  $("wa").href="https://wa.me/554797110610?text="+msg;
+ bonusUpd();
 }
+function bonusUpd(){var bx=$("bonusbx");if(!bx)return;var fim=new Date("2027-01-04T23:59:59-03:00").getTime(),B={"c:start":{v:10000},"c:max":{v:20000,c:1000},"c:premium":{v:50000,c:1000,r:500,s:5000}},v=0,c=0,r=0,s=0,any=false;
+ if(Date.now()<fim){for(var i=0;i<cart.length;i++){var b=B[cart[i].key];if(b){any=true;var q=cart[i].qtd||1;v+=b.v*q;c+=(b.c||0)*q;r+=(b.r||0)*q;s+=(b.s||0)*q}}}
+ if(!any){bx.style.display="none";bx.innerHTML="";return}
+ var n=function(x){return x.toLocaleString("pt-BR")},li=[];if(v)li.push("+ "+n(v)+" visualizações para Reels");if(c)li.push("+ "+n(c)+" curtidas");if(r)li.push("+ "+n(r)+" reposts");if(s)li.push("+ "+n(s)+" compartilhamentos");
+ bx.innerHTML='<div style="margin-top:14px;border:1px solid #b9a374;border-radius:8px;padding:12px 14px;background:linear-gradient(160deg,#241a1a,#0e0e0f)"><div style="font-weight:800;color:#e6c783;font-size:15px">Parabéns! Você ganhou um bônus grátis</div><div style="margin-top:6px;color:#f6f4f0;font-size:14px;line-height:1.5">'+li.join("<br>")+'</div><div style="margin-top:8px;color:#e23a48;font-size:13px;font-weight:800">Válido somente até 04/01/2027</div><div style="margin-top:2px;color:#a9a49b;font-size:11px">Oferta de Ano Novo. Sem custo extra: o bônus entra junto com o seu pedido.</div></div>';bx.style.display="block"}
 function open_(){$("sheet").style.display="block"}
 $("cartbar").onclick=open_;$("hcart").onclick=open_;$("close").onclick=function(){$("sheet").style.display="none"};
 $("sheet").onclick=function(e){if(e.target===this)this.style.display="none"};
