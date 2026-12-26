@@ -1434,7 +1434,7 @@ function fbt(){try{if(window.fbq)fbq.apply(null,arguments)}catch(e){}}
 <label for="pig">@ do seu Instagram</label><input type="text" id="pig" placeholder="@seuperfil" autocapitalize="off" autocorrect="off">
 <label for="pnm">Seu nome</label><input type="text" id="pnm" placeholder="Como podemos te chamar">
 <label for="pwa">WhatsApp (com DDD)</label><input type="tel" id="pwa" placeholder="47 99999-9999"><div id="prw" style="display:none"><label for="prl">Link do seu Reels (para as visualizações de bônus)</label><input type="url" id="prl" placeholder="https://www.instagram.com/reel/..." autocapitalize="off" autocorrect="off"><div class="pm">Cole o link do Reels que vai receber as visualizações de bônus.</div></div>
-<div id="pcl" style="display:none"><label>Links das publicações para as curtidas</label><div id="pclin"></div><div class="pm" id="pclnote"></div><button type="button" id="pcladd" class="pcla" style="display:none">+ Adicionar outro link</button></div>
+<div id="pcw" class="pm" style="display:none;border:1px solid var(--gd);border-radius:10px;padding:10px 12px;margin-top:12px;color:var(--wh)">Depois do pagamento você vai enviar o link da publicação que vai receber as curtidas. Mínimo de 100 curtidas por link.</div><div id="pcl" style="display:none"><label>Links das publicações para as curtidas</label><div id="pclin"></div><div class="pm" id="pclnote"></div><button type="button" id="pcladd" class="pcla" style="display:none">+ Adicionar outro link</button></div>
 <div class="pm">Pedimos só o @, nunca a sua senha. O perfil precisa estar público.</div>
 <div class="er" id="per"></div>
 <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px"><span style="color:var(--mut)">Total</span><span id="ptot" style="font-size:26px;font-weight:700"></span></div>
@@ -1650,8 +1650,7 @@ if(T1.t<10){alert("O pedido mínimo é de R$ 10,00. Adicione mais um item.");ret
 if(T1.pend){alert("Há item com preço a definir no carrinho.");return}
 $("ptot").textContent=br(T1.t);$("per").textContent="";$("payf").style.display="block";$("pixv").style.display="none";$("pxwait").style.display="block";$("pok").style.display="none";$("paytt").textContent="Finalizar pedido";
 var bx=false;if(Date.now()<new Date("2027-01-04T23:59:59-03:00").getTime()){for(var bi=0;bi<cart.length;bi++){if(/^c:(start|max|premium)$/.test(cart[bi].key))bx=true}}$("prw").style.display=bx?"block":"none";var lk=0;for(var li=0;li<cart.length;li++){var lm=/^u:curtidas:[a-z]+:(\d+)$/.exec(cart[li].key);if(lm)lk+=Number(lm[1])*cart[li].qtd}
-LK_TOT=lk;LK_MAX=Math.max(1,Math.floor(lk/100));$("pcl").style.display=lk>0?"block":"none";
-if(lk>0){var pin=$("pclin");pin.innerHTML="";lkAdd();lkNote()}$("sheet").style.display="none";$("pay").style.display="block"};
+LK_TOT=lk;LK_MAX=Math.max(1,Math.floor(lk/100));$("pcl").style.display="none";$("pcw").style.display=lk>0?"block":"none";$("sheet").style.display="none";$("pay").style.display="block"};
 $("pgo").onclick=function(e){e.preventDefault();var b=this;if(b.getAttribute("data-busy"))return;
 var ig=$("pig").value.replace(/\s/g,""),nm=$("pnm").value,wa=$("pwa").value.replace(/\D/g,"");
 if(!ig||ig.replace("@","").length<2){$("per").textContent="Informe o @ do seu Instagram.";return}
