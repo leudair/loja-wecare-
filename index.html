@@ -230,7 +230,7 @@ header.wrap{position:relative}
 #pay{position:fixed;left:0;right:0;bottom:0;top:0;z-index:90;display:none;background:rgba(0,0,0,.78)}
 #pay .in{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--panel);border-top:2px solid var(--red);border-radius:12px 12px 0 0;padding:20px 18px 26px;max-width:560px;margin:0 auto}
 #pay label{display:block;font-size:12px;color:var(--mut);margin:14px 0 5px}
-#pay input[type=text],#pay input[type=tel],#pay input[type=email]{width:100%;box-sizing:border-box;padding:13px 12px;border-radius:6px;border:1px solid var(--gd);background:transparent;color:var(--wh);font-size:16px}
+#pay input[type=text],#pay input[type=tel],#pay input[type=email],#pay input[type=url]{width:100%;box-sizing:border-box;padding:13px 12px;border-radius:6px;border:1px solid var(--gd);background:transparent;color:var(--wh);font-size:16px}
 #pay .pm{font-size:12px;color:var(--mut);margin-top:8px}
 #pay .er{color:#ff6a75;font-size:13px;margin-top:10px;min-height:16px}
 #pay .pixbox{word-break:break-all;font-size:12px;padding:10px;border:1px dashed var(--gd);border-radius:6px;margin-top:10px;color:var(--soft)}
@@ -262,6 +262,7 @@ header.wrap{position:relative}
 #vp .pgh,#vp .vtop{display:block;margin:0 -8px}.vtop img{display:block;width:100%;height:auto;border-radius:10px}
 .vcomo{position:relative;margin:20px -6px 0}.vcomo img{display:block;width:100%;height:auto}.vcr{position:absolute;left:67%;top:91%;width:16%;height:5%;display:block}
 .mt .mti{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;mix-blend-mode:screen}
+.pcla{background:none;border:1px dashed rgba(185,163,116,.55);color:var(--gd);border-radius:10px;padding:9px 12px;font-size:13px;cursor:pointer;margin-top:8px;width:100%}#pclin input{margin-top:8px}#pclin input:first-child{margin-top:0}
 .vbody{position:relative;z-index:1}
 #vp .pgh{position:-webkit-sticky;position:sticky;background:rgba(11,11,12,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 [data-tema="claro"] #vp .pgh{background:rgba(245,242,236,.86)}
@@ -1433,6 +1434,7 @@ function fbt(){try{if(window.fbq)fbq.apply(null,arguments)}catch(e){}}
 <label for="pig">@ do seu Instagram</label><input type="text" id="pig" placeholder="@seuperfil" autocapitalize="off" autocorrect="off">
 <label for="pnm">Seu nome</label><input type="text" id="pnm" placeholder="Como podemos te chamar">
 <label for="pwa">WhatsApp (com DDD)</label><input type="tel" id="pwa" placeholder="47 99999-9999"><div id="prw" style="display:none"><label for="prl">Link do seu Reels (para as visualizações de bônus)</label><input type="url" id="prl" placeholder="https://www.instagram.com/reel/..." autocapitalize="off" autocorrect="off"><div class="pm">Cole o link do Reels que vai receber as visualizações de bônus.</div></div>
+<div id="pcl" style="display:none"><label>Links das publicações para as curtidas</label><div id="pclin"></div><div class="pm" id="pclnote"></div><button type="button" id="pcladd" class="pcla" style="display:none">+ Adicionar outro link</button></div>
 <div class="pm">Pedimos só o @, nunca a sua senha. O perfil precisa estar público.</div>
 <div class="er" id="per"></div>
 <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px"><span style="color:var(--mut)">Total</span><span id="ptot" style="font-size:26px;font-weight:700"></span></div>
@@ -1616,24 +1618,37 @@ function refSlug(){try{var o=JSON.parse(lsGet("wc_ref"));if(o&&o.s&&(Date.now()-
 function devId(){var d=lsGet("wc_dev");if(!d){d="d"+Math.random().toString(36).slice(2)+Date.now().toString(36);lsSet("wc_dev",d)}return d}
 function post(acao,body,cb){var x=new XMLHttpRequest();x.open("POST",API+"?acao="+acao,true);x.setRequestHeader("Content-Type","application/json");
 x.onreadystatechange=function(){if(x.readyState!==4)return;var r=null;try{r=JSON.parse(x.responseText)}catch(e){}cb(x.status,r)};x.send(JSON.stringify(body))}
+
+var LK_TOT=0,LK_MAX=1;
+function lkInputs(){return document.querySelectorAll("#pclin input")}
+function lkAdd(){var i=document.createElement("input");i.type="url";i.placeholder="https://www.instagram.com/p/... ou /reel/...";i.setAttribute("autocapitalize","off");i.setAttribute("autocorrect","off");$("pclin").appendChild(i);lkNote()}
+function lkNote(){var n=lkInputs().length,sh=Math.floor(LK_TOT/n);$("pclnote").textContent="Mínimo de 100 curtidas por link. Com "+LK_TOT.toLocaleString("pt-BR")+" curtidas você pode usar até "+LK_MAX+(LK_MAX===1?" link":" links")+(n>1?". Cada link recebe cerca de "+sh.toLocaleString("pt-BR")+" curtidas.":".");$("pcladd").style.display=n<LK_MAX?"block":"none"}
+function lkVals(){var a=lkInputs(),o=[];for(var i=0;i<a.length;i++){var v=a[i].value.trim();if(v)o.push(v)}return o}
 var poll=null;
 function payClose(){$("pay").style.display="none";if(poll){clearInterval(poll);poll=null}}
-$("payx").onclick=payClose;
+$("payx").onclick=payClose;$("pcladd").onclick=function(){if(lkInputs().length<LK_MAX)lkAdd()};
 $("finalizar").onclick=function(e){e.preventDefault();var T1=totals();
 if(T1.t<10){alert("O pedido mínimo é de R$ 10,00. Adicione mais um item.");return}
 if(T1.pend){alert("Há item com preço a definir no carrinho.");return}
 $("ptot").textContent=br(T1.t);$("per").textContent="";$("payf").style.display="block";$("pixv").style.display="none";$("pxwait").style.display="block";$("pok").style.display="none";$("paytt").textContent="Finalizar pedido";
-var bx=false;if(Date.now()<new Date("2027-01-04T23:59:59-03:00").getTime()){for(var bi=0;bi<cart.length;bi++){if(/^c:(start|max|premium)$/.test(cart[bi].key))bx=true}}$("prw").style.display=bx?"block":"none";$("sheet").style.display="none";$("pay").style.display="block"};
+var bx=false;if(Date.now()<new Date("2027-01-04T23:59:59-03:00").getTime()){for(var bi=0;bi<cart.length;bi++){if(/^c:(start|max|premium)$/.test(cart[bi].key))bx=true}}$("prw").style.display=bx?"block":"none";var lk=0;for(var li=0;li<cart.length;li++){var lm=/^u:curtidas:[a-z]+:(\d+)$/.exec(cart[li].key);if(lm)lk+=Number(lm[1])*cart[li].qtd}
+LK_TOT=lk;LK_MAX=Math.max(1,Math.floor(lk/100));$("pcl").style.display=lk>0?"block":"none";
+if(lk>0){var pin=$("pclin");pin.innerHTML="";lkAdd();lkNote()}$("sheet").style.display="none";$("pay").style.display="block"};
 $("pgo").onclick=function(e){e.preventDefault();var b=this;if(b.getAttribute("data-busy"))return;
 var ig=$("pig").value.replace(/\s/g,""),nm=$("pnm").value,wa=$("pwa").value.replace(/\D/g,"");
 if(!ig||ig.replace("@","").length<2){$("per").textContent="Informe o @ do seu Instagram.";return}
 if(wa.length<10){$("per").textContent="Informe seu WhatsApp com DDD.";return}var br_=$("prw").style.display!=="none",rl=$("prl").value.trim();if(br_&&!/^https?:\/\/(www\.)?instagram\.com\/(reel|reels|p|tv)\/[A-Za-z0-9_\-]+/i.test(rl)){$("per").textContent="Cole o link do seu Reels do Instagram para receber as visualizações de bônus.";return}
+var lkv=[];if($("pcl").style.display!=="none"){lkv=lkVals();var okl=/^https?:\/\/(www\.)?instagram\.com\/(reel|reels|p|tv)\/[A-Za-z0-9_\-]+/i;
+if(!lkv.length){$("per").textContent="Cole o link da publicação que vai receber as curtidas.";return}
+for(var lj=0;lj<lkv.length;lj++){if(!okl.test(lkv[lj])){$("per").textContent="O link "+(lj+1)+" não parece ser de uma publicação do Instagram.";return}}
+var ldup={};for(var lq=0;lq<lkv.length;lq++){var lkey=lkv[lq].toLowerCase().replace(/[?#].*$/,"").replace(/\/$/,"");if(ldup[lkey]){$("per").textContent="Há links repetidos. Use um link diferente em cada campo.";return}ldup[lkey]=1}
+if(lkv.length>LK_MAX){$("per").textContent="Mínimo de 100 curtidas por link: use no máximo "+LK_MAX+" links.";return}}
 var it=[];for(var i=0;i<cart.length;i++)it.push({key:cart[i].key,qtd:cart[i].qtd});
 b.setAttribute("data-busy","1");b.textContent="Gerando Pix...";$("per").textContent="";
 post("criar_pedido",{alvo_ig:ig,nome:nm,whatsapp:wa,itens:it,ref:refSlug(),device_id:devId()},function(st,r){
 b.removeAttribute("data-busy");b.textContent="Gerar Pix";
 if(st!==200||!r||!r.ok){$("per").textContent=(r&&r.msg)?r.msg:"Não foi possível gerar o Pix agora. Tente de novo.";return}
-if(br_&&rl){var xb=new XMLHttpRequest();xb.open("POST","https://emokgiirltpbucyrzjxy.supabase.co/functions/v1/loja-bonus",true);xb.setRequestHeader("Content-Type","application/json");xb.send(JSON.stringify({codigo:r.codigo,link_reels:rl}))}$("payf").style.display="none";$("pixv").style.display="block";$("paytt").textContent="Pague com Pix";
+if((br_&&rl)||lkv.length){var xb=new XMLHttpRequest();xb.open("POST","https://emokgiirltpbucyrzjxy.supabase.co/functions/v1/loja-bonus",true);xb.setRequestHeader("Content-Type","application/json");var pl={codigo:r.codigo};if(br_&&rl)pl.link_reels=rl;if(lkv.length){pl.links_curtidas=lkv;pl.total_curtidas=LK_TOT}xb.send(JSON.stringify(pl))}$("payf").style.display="none";$("pixv").style.display="block";$("paytt").textContent="Pague com Pix";
 $("pcod").textContent=r.codigo;$("ppx").textContent=r.pix_copia_cola||"";
 if(r.qr_base64){$("pqr").src="data:image/png;base64,"+r.qr_base64}
 var ids=[];for(var ci=0;ci<cart.length;ci++)ids.push(cart[ci].key);var vtot=Number(r.total)||0;
