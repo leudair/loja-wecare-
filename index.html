@@ -1421,7 +1421,6 @@ function fbt(){try{if(window.fbq)fbq.apply(null,arguments)}catch(e){}}
 <div id="nota" style="font-size:12px;color:#a9a49b;margin-top:6px"></div>
 <a href="#" id="finalizar" class="cwgo2"><img src="rx/cart-pixbtn.webp" alt="Finalizar compra por Pix" width="360" height="63"></a>
 <div id="bump" class="cwbump"><div class="cwbl"><img class="cwb1" src="rx/cart-badge.webp" alt="Oferta exclusiva" width="160" height="40"><img class="cwb2" src="rx/cart-logo.webp" alt="Raio-X Profundo" width="190" height="95"><div class="cwb3">Análise detalhada para Instagram e TikTok</div><div class="cwb4">Por apenas <b>R$ 39,90</b></div></div><div class="cwbr"><img class="cwb5" src="rx/cart-icons.webp" alt="" width="112" height="60"><button type="button" id="bumpadd" class="cwb6" aria-label="Adicionar Raio-X Profundo"><img src="rx/cart-btn.webp" alt="Adicionar" width="124" height="43"></button></div></div>
-<a href="#" id="wa" class="cwwa">Chamar no WhatsApp com este pedido</a>
 <div class="cwsec"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#cdbb92" d="M12 1.5a5 5 0 0 0-5 5V9H5.5A1.5 1.5 0 0 0 4 10.5v10A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 18.5 9H17V6.5a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3V9H9V6.5a3 3 0 0 1 3-3z"/></svg><span>Ambiente 100% Seguro <i>•</i> Pix Confirmado na Hora</span></div>
 <div class="cwbd"><span class="cwpx"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#3fc6b4" d="M12 1.6l4.2 4.2-2.1 2.1L12 5.8 9.9 7.9 7.8 5.8 12 1.6zM1.6 12l4.2-4.2 2.1 2.1L5.8 12l2.1 2.1-2.1 2.1L1.6 12zm20.8 0l-4.2 4.2-2.1-2.1L18.2 12l-2.1-2.1 2.1-2.1L22.4 12zM12 22.4l-4.2-4.2 2.1-2.1L12 18.2l2.1-2.1 2.1 2.1L12 22.4zM12 9.2L14.8 12 12 14.8 9.2 12 12 9.2z"/></svg><em>pix</em></span><span class="cwssl"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="#cdbb92" d="M12 1.5a5 5 0 0 0-5 5V9H5.5A1.5 1.5 0 0 0 4 10.5v10A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 18.5 9H17V6.5a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3V9H9V6.5a3 3 0 0 1 3-3z"/></svg>SSL SECURE</span><span class="cwag"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#b9a374"/><path d="M7 12.4l3.3 3.2L17 8.8" fill="none" stroke="#1a1408" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Agência WeCare<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2f8bff"/><path d="M7.5 12.3l3 3 6-6.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 </div></div>
@@ -1592,10 +1591,6 @@ function upd(){
  a=document.querySelectorAll(".qm");for(i=0;i<a.length;i++)a[i].onclick=function(){var c=cart[Number(this.getAttribute("data-i"))];if(c.qtd>1){c.qtd--;upd()}};
  a=document.querySelectorAll(".qp");for(i=0;i<a.length;i++)a[i].onclick=function(){var c=cart[Number(this.getAttribute("data-i"))];if(c.qtd<20){c.qtd++;upd()}};
  a=document.querySelectorAll(".rm");for(i=0;i<a.length;i++)a[i].onclick=function(){cart.splice(Number(this.getAttribute("data-r")),1);upd()};
- var msg="Olá! Quero fazer este pedido na Loja WeCare:%0A";
- for(i=0;i<cart.length;i++){msg+=encodeURIComponent("- "+(cart[i].qtd>1?cart[i].qtd+" x ":"")+cart[i].title+(cart[i].price===null?"":" ("+br(cart[i].price*cart[i].qtd)+")"))+"%0A"}
- msg+=encodeURIComponent("Total: "+br(T0.t));
- $("wa").href="https://wa.me/554797110610?text="+msg;
  bonusUpd();
 }
 function bonusUpd(){var bx=$("bonusbx");if(!bx)return;var fim=new Date("2027-01-04T23:59:59-03:00").getTime(),B={"c:start":{v:10000},"c:max":{v:20000,c:1000},"c:premium":{v:50000,c:1000,r:500,s:5000}},v=0,c=0,r=0,s=0,any=false;
