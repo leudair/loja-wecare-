@@ -1162,6 +1162,13 @@ html[lang^="en"] .vmx .t-pt,html[lang^="es"] .vmx .t-pt,html:not([lang^="es"]) .
 @media (max-width:480px){.phd{width:100vw;height:100vh;border-radius:0;padding:0;box-shadow:none}.phf{border-radius:0}.phn{display:none}.phx{right:12px;top:54px}.phw{width:100vw}}
 @supports (height:100dvh){@media (max-width:480px){.phd{height:100dvh}}}
 </style>
+<!-- Meta Pixel: Loja WeCare -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2565542990641448');fbq('track','PageView');
+function fbt(){try{if(window.fbq)fbq.apply(null,arguments)}catch(e){}}
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2565542990641448&ev=PageView&noscript=1"/></noscript>
 </head><body>
 <div style="background:var(--herobg)">
 
@@ -1421,6 +1428,7 @@ function drawTable(){
 function qvis(){var s=$("subs");if(!s)return;var y=s.getBoundingClientRect().top-14;if(Math.abs(y)>6)window.scrollTo({top:window.pageYOffset+y,behavior:"smooth"})}
 function flash(b){var t=b.textContent;b.textContent="✓";b.classList.add("fl");setTimeout(function(){b.textContent=t;b.classList.remove("fl")},700)}
 function add(key,title,sub,price){
+ fbt('track','AddToCart',{content_ids:[key],content_type:'product',value:price||0,currency:'BRL'});
  for(var i=0;i<cart.length;i++)if(cart[i].key===key){cart[i].qtd++;upd();return}
  cart.push({key:key,title:title,sub:sub,price:price,qtd:1});upd();
 }
@@ -1474,10 +1482,12 @@ if(st!==200||!r||!r.ok){$("per").textContent=(r&&r.msg)?r.msg:"Não foi possíve
 $("payf").style.display="none";$("pixv").style.display="block";$("paytt").textContent="Pague com Pix";
 $("pcod").textContent=r.codigo;$("ppx").textContent=r.pix_copia_cola||"";
 if(r.qr_base64){$("pqr").src="data:image/png;base64,"+r.qr_base64}
+var ids=[];for(var ci=0;ci<cart.length;ci++)ids.push(cart[ci].key);var vtot=Number(r.total)||0;
+fbt('track','InitiateCheckout',{content_ids:ids,content_type:'product',value:vtot,currency:'BRL'},{eventID:'checkout_'+r.codigo});
 var cod=r.codigo,n=0;poll=setInterval(function(){n++;if(n>450){clearInterval(poll);poll=null;return}
 var x=new XMLHttpRequest();x.open("GET",API+"?acao=status&codigo="+encodeURIComponent(cod),true);
 x.onreadystatechange=function(){if(x.readyState!==4)return;var q=null;try{q=JSON.parse(x.responseText)}catch(e){}if(!q)return;
-if(q.status==="pago"){clearInterval(poll);poll=null;$("pst").textContent="Pagamento confirmado! Seu pedido entra em andamento. Obrigado.";cart.length=0;upd()}
+if(q.status==="pago"){clearInterval(poll);poll=null;fbt('track','Purchase',{content_ids:ids,content_type:'product',value:Number(q.total)||vtot,currency:'BRL'},{eventID:'purchase_'+cod});$("pst").textContent="Pagamento confirmado! Seu pedido entra em andamento. Obrigado.";cart.length=0;upd()}
 else if(q.status==="expirado"||q.status==="cancelado"){clearInterval(poll);poll=null;$("pst").textContent="Este Pix expirou. Feche e gere um novo."}};x.send()},4000)})};
 $("pcp").onclick=function(e){e.preventDefault();var t=$("ppx").textContent,self=this;
 function ok(){self.textContent="Copiado!";setTimeout(function(){self.textContent="Copiar código Pix"},1500)}
