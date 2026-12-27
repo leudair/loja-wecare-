@@ -1956,11 +1956,11 @@ function rxLoad(u,w){
  tm=setInterval(function(){if(feito)return;tk++;p+=(90-p)*0.03;if(tk%10===0){cur=(cur+1)%S.length;foco(cur)}pinta()},250);
  function conclui(cb){clearInterval(tm);var k=0;(function passo(){if(!$("rxbar"))return;if(k<S.length){var it=$("rxi"+k),tg=$("rxt"+k);if(it){it.className="it ok";tg.textContent="CONCLUÍDO"}p=Math.max(p,90+(k+1)*2);rxBar($("rxbar"),p);$("rxpc").textContent=Math.round(p);k++;setTimeout(passo,170)}else{p=100;rxBar($("rxbar"),100);$("rxpc").textContent="100";setTimeout(cb,450)}})()}
  var x=new XMLHttpRequest();x.open("POST",API.replace("loja-api","loja-raiox"),true);x.setRequestHeader("Content-Type","application/json");x.timeout=90000;
- function fim(st,r){if(feito)return;feito=true;if(r&&r.ok)r.__w=w;if(r&&r.ok)conclui(function(){rxResult(u,r)});else{clearInterval(tm);rxErro(u,w,(r&&r.msg)?r.msg:"Não deu para analisar agora. Tente de novo em instantes.")}}
+ function fim(st,r){if(feito)return;feito=true;if(r&&r.ok)r.__w=w;if(r&&r.ok){var aberto=false,abre=function(){if(aberto)return;aberto=true;try{rxResult(u,r)}catch(e){rxErro(u,w,"Não deu para mostrar o resultado agora. Tente de novo em instantes.")}};setTimeout(abre,3500);conclui(abre)}else{clearInterval(tm);rxErro(u,w,(r&&r.msg)?r.msg:"Não deu para analisar agora. Tente de novo em instantes.")}}
  x.onreadystatechange=function(){if(x.readyState!==4)return;var r=null;try{r=JSON.parse(x.responseText)}catch(e){}fim(x.status,r)};
  x.ontimeout=function(){fim(0,null)};x.onerror=function(){fim(0,null)};
  x.send(JSON.stringify({perfil:u,whatsapp:w,device_id:devId()}))}
-var RXU={d:"img/rxu-d.webp",m:"img/rxu-m.webp"};
+var RXUA={d:"img/rxu-d.webp",m:"img/rxu-m.webp"};
 function rxErro(u,w,msg){
  rxStyle();
  var usado=/gratuito|já usou/i.test(String(msg));
@@ -1992,7 +1992,7 @@ function rxErro(u,w,msg){
   +P(105,1627,1224,1755,3.5,btn+";color:#f3d48a","",ta)
   +P(105,1627,1224,1755,1,"cursor:pointer","rx_again","");
  var st=wide?"width:min(600px,94vw,calc(100dvh - 24px))":"width:min(430px,94vw,calc((100dvh - 24px)*1330/1870))";
- rxMount('<div style="position:relative;margin:0 auto;container-type:inline-size;aspect-ratio:'+W+'/'+H+';'+st+'"><img src="'+(wide?RXU.d:RXU.m)+'" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;display:block">'+h+'</div>',1);
+ rxMount('<div style="position:relative;margin:0 auto;container-type:inline-size;aspect-ratio:'+W+'/'+H+';'+st+'"><img src="'+(wide?RXUA.d:RXUA.m)+'" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;display:block">'+h+'</div>',1);
  $("rx").className="ov rxa "+(wide?"rxw":"rxn");
  $("rx_bk").onclick=function(){rxForm(u,w)};$("rx_again").onclick=function(){rxForm(u,w)};$("rx_x").onclick=function(){hideOv("rx")};$("rx_prof").onclick=function(){hideOv("rx");openRp()}}
 /* ---------- Raio-X: resultado sobre o template (v63) ---------- */
