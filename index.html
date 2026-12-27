@@ -1951,14 +1951,41 @@ function rxLoad(u,w){
  x.onreadystatechange=function(){if(x.readyState!==4)return;var r=null;try{r=JSON.parse(x.responseText)}catch(e){}fim(x.status,r)};
  x.ontimeout=function(){fim(0,null)};x.onerror=function(){fim(0,null)};
  x.send(JSON.stringify({perfil:u,whatsapp:w,device_id:devId()}))}
+var RXU={d:"img/rxu-d.webp",m:"img/rxu-m.webp"};
 function rxErro(u,w,msg){
  rxStyle();
- var lk='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#f3d48a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="#f3d48a" stroke="none"/></svg>';
  var usado=/gratuito|já usou/i.test(String(msg));
+ var wide=(window.innerWidth||800)>=760;
  var tt=usado?L3({pt:"Raio-X Básico já utilizado",en:"Basic X-Ray already used",es:"Rayos X Básico ya utilizado"}):L3({pt:"Não foi possível analisar",en:"We couldn't analyze it",es:"No fue posible analizar"});
- var tx=usado?L3({pt:"Este perfil já fez o Raio-X Básico gratuito. Para ir mais fundo, o Raio-X Profundo analisa a bio, as cores, os Reels, as curtidas, os comentários, o alcance, os melhores horários e muito mais.",en:"This profile has already used the free Basic X-Ray. To go deeper, the Deep X-Ray analyzes the bio, colors, Reels, likes, comments, reach, best posting times and much more.",es:"Este perfil ya usó los Rayos X Básico gratis. Para ir más a fondo, los Rayos X Profundo analizan la bio, los colores, los Reels, los me gusta, los comentarios, el alcance, los mejores horarios y mucho más."}):esc(msg);
- rxMount(rxHead("Raio-X WeCare",1)+'<div style="text-align:center;padding:22px 4px 6px"><div style="width:68px;height:68px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#3a2a12,#120d06);border:1.5px solid #c9a86a;box-shadow:0 0 0 4px rgba(201,168,106,.12),0 6px 22px rgba(0,0,0,.5)">'+lk+'</div><h2 class="ttl" style="font-size:24px;margin:0;line-height:1.15"><span class="gg">'+esc(tt)+'</span></h2><p style="color:#d8d2c6;font-size:14.5px;line-height:1.55;margin:12px auto 0;max-width:460px">'+tx+'</p></div><div style="display:flex;flex-direction:column;gap:10px;margin-top:20px"><button type="button" id="rx_prof" class="btn red" style="width:100%;color:#fff;padding:15px;font-weight:700;letter-spacing:.04em">'+L3({pt:"VER O RAIO-X PROFUNDO",en:"SEE THE DEEP X-RAY",es:"VER LOS RAYOS X PROFUNDO"})+'</button><button type="button" id="rx_again" class="btn" style="width:100%;border:1px solid #c9a86a;color:#f3d48a;padding:14px;font-weight:600;background:transparent">'+L3({pt:"Tentar outro @",en:"Try another @",es:"Probar otro @"})+'</button></div>');
- $("rx_bk").onclick=function(){rxForm(u,w)};$("rx_again").onclick=function(){rxForm(u,w)};$("rx_prof").onclick=function(){hideOv("rx");openRp()}}
+ var tx=usado?L3({pt:"Este perfil já fez o <b>Raio-X Básico gratuito</b>. Para ir mais fundo, o <b>Raio-X Profundo</b> analisa a bio, as cores, os Reels, as curtidas, os comentários, o alcance, os melhores horários e muito mais.",en:"This profile has already used the <b>free Basic X-Ray</b>. To go deeper, the <b>Deep X-Ray</b> analyzes the bio, colors, Reels, likes, comments, reach, best posting times and much more.",es:"Este perfil ya usó los <b>Rayos X Básico gratis</b>. Para ir más a fondo, los <b>Rayos X Profundo</b> analizan la bio, los colores, los Reels, los me gusta, los comentarios, el alcance, los mejores horarios y mucho más."}):esc(msg);
+ var W=wide?1104:1330,H=wide?1104:1870;
+ function P(x1,y1,x2,y2,fs,css,id,html){return '<div'+(id?' id="'+id+'"':'')+' style="position:absolute;left:'+(x1/W*100).toFixed(3)+'%;top:'+(y1/H*100).toFixed(3)+'%;width:'+((x2-x1)/W*100).toFixed(3)+'%;height:'+((y2-y1)/H*100).toFixed(3)+'%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:'+fs+'cqw;'+(css||"")+'"><div style="width:100%">'+html+'</div></div>'}
+ var gold="font-family:'Playfair Display',Georgia,serif;font-weight:700;color:#e9c776;text-shadow:0 2px 10px rgba(0,0,0,.7)";
+ var btn="font-family:Inter,sans-serif;font-weight:800;letter-spacing:.03em;white-space:nowrap;cursor:pointer";
+ var bk=L3({pt:"Voltar",en:"Back",es:"Volver"}),pf=L3({pt:"VER O RAIO-X PROFUNDO",en:"SEE THE DEEP X-RAY",es:"VER LOS RAYOS X PROFUNDO"}),ta=L3({pt:"Tentar outro @",en:"Try another @",es:"Probar otro @"});
+ var h=wide
+ ? P(128,58,240,120,2.4,btn+";color:#f3d48a;font-weight:700","rx_bk",bk)
+  +P(350,40,745,135,4.2,gold,"",'RAIO-X WECARE')
+  +P(972,58,1040,124,1,"cursor:pointer","rx_x","")
+  +P(120,562,985,640,5.3,gold,"",tt)
+  +P(140,655,965,800,2.55,"font-family:Inter,sans-serif;color:#e8e2d6;line-height:1.5","",tx)
+  +P(95,826,748,916,2.7,btn+";color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)","",pf)
+  +P(85,826,1018,916,1,"cursor:pointer","rx_prof","")
+  +P(85,945,1018,1028,2.7,btn+";color:#f3d48a","",ta)
+  +P(85,945,1018,1028,1,"cursor:pointer","rx_again","")
+ : P(178,89,322,175,3.2,btn+";color:#f3d48a;font-weight:700","rx_bk",bk)
+  +P(360,60,900,200,4.6,gold,"",'RAIO-X WECARE')
+  +P(1140,85,1250,180,1,"cursor:pointer","rx_x","")
+  +P(90,930,1240,1030,5.7,gold,"",tt)
+  +P(110,1045,1220,1400,3.45,"font-family:Inter,sans-serif;color:#e8e2d6;line-height:1.5","",tx)
+  +P(115,1431,1000,1583,3.5,btn+";color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)","",pf)
+  +P(103,1431,1226,1583,1,"cursor:pointer","rx_prof","")
+  +P(105,1627,1224,1755,3.5,btn+";color:#f3d48a","",ta)
+  +P(105,1627,1224,1755,1,"cursor:pointer","rx_again","");
+ var st=wide?"width:min(600px,94vw,calc(100dvh - 24px))":"width:min(430px,94vw,calc((100dvh - 24px)*1330/1870))";
+ rxMount('<div style="position:relative;margin:0 auto;container-type:inline-size;aspect-ratio:'+W+'/'+H+';'+st+'"><img src="'+(wide?RXU.d:RXU.m)+'" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;display:block">'+h+'</div>',1);
+ $("rx").className="ov rxa "+(wide?"rxw":"rxn");
+ $("rx_bk").onclick=function(){rxForm(u,w)};$("rx_again").onclick=function(){rxForm(u,w)};$("rx_x").onclick=function(){hideOv("rx")};$("rx_prof").onclick=function(){hideOv("rx");openRp()}}
 /* ---------- Raio-X: resultado sobre o template (v63) ---------- */
 var RXD="img/beef5129f7.webp",RXM="img/41f0b9db2c.webp";
 var RXL={
