@@ -1632,6 +1632,8 @@ function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 if(r){r=r.toLowerCase();var cur=lsGet("wc_ref"),ok=false;try{var o=JSON.parse(cur);ok=o&&o.s&&(Date.now()-o.t)<2592000000}catch(e){}
 if(!ok){lsSet("wc_ref",JSON.stringify({s:r,t:Date.now()}))}}})();
 function refSlug(){try{var o=JSON.parse(lsGet("wc_ref"));if(o&&o.s&&(Date.now()-o.t)<2592000000)return o.s}catch(e){}return ""}
+(function(){try{var u=new URLSearchParams(location.search),o={},k=["utm_source","utm_medium","utm_campaign","utm_content","fbclid"],t=false;for(var i=0;i<k.length;i++){var v=u.get(k[i]);if(v){o[k[i]]=v.slice(0,300);t=true}}if(t){o.url=(location.pathname+location.search).slice(0,300);o.t=Date.now();lsSet("wc_origem",JSON.stringify(o))}}catch(e){}})();
+function origem(){try{var o=JSON.parse(lsGet("wc_origem"));if(o&&(Date.now()-o.t)<604800000)return o}catch(e){}return null}
 function devId(){var d=lsGet("wc_dev");if(!d){d="d"+Math.random().toString(36).slice(2)+Date.now().toString(36);lsSet("wc_dev",d)}return d}
 function post(acao,body,cb){var x=new XMLHttpRequest();x.open("POST",API+"?acao="+acao,true);x.setRequestHeader("Content-Type","application/json");
 x.onreadystatechange=function(){if(x.readyState!==4)return;var r=null;try{r=JSON.parse(x.responseText)}catch(e){}cb(x.status,r)};x.send(JSON.stringify(body))}
@@ -1679,7 +1681,7 @@ var ldup={};for(var lq=0;lq<lkv.length;lq++){var lkey=lkv[lq].toLowerCase().repl
 if(lkv.length>LK_MAX){$("per").textContent="Mínimo de 100 curtidas por link: use no máximo "+LK_MAX+" links.";return}}
 var it=[];for(var i=0;i<cart.length;i++)it.push({key:cart[i].key,qtd:cart[i].qtd});
 b.setAttribute("data-busy","1");b.textContent="Gerando Pix...";$("per").textContent="";
-post("criar_pedido",{alvo_ig:ig,nome:nm,whatsapp:wa,itens:it,ref:refSlug(),device_id:devId()},function(st,r){
+post("criar_pedido",{alvo_ig:ig,nome:nm,whatsapp:wa,itens:it,ref:refSlug(),device_id:devId(),origem:origem()},function(st,r){
 b.removeAttribute("data-busy");b.textContent="Gerar Pix";
 if(st!==200||!r||!r.ok){$("per").textContent=(r&&r.msg)?r.msg:"Não foi possível gerar o Pix agora. Tente de novo.";return}
 if((br_&&rl)||lkv.length){var xb=new XMLHttpRequest();xb.open("POST","https://emokgiirltpbucyrzjxy.supabase.co/functions/v1/loja-bonus",true);xb.setRequestHeader("Content-Type","application/json");var pl={codigo:r.codigo};if(br_&&rl)pl.link_reels=rl;if(lkv.length){pl.links_curtidas=lkv;pl.total_curtidas=LK_TOT}xb.send(JSON.stringify(pl))}$("payf").style.display="none";$("pixv").style.display="block";$("paytt").textContent="Pague com Pix";
@@ -1690,7 +1692,7 @@ fbt('track','InitiateCheckout',{content_ids:ids,content_type:'product',value:vto
 var rxc="";for(var rq=0;rq<cart.length;rq++)if(cart[rq].key==="rx:profundo")rxc="igtt";else if(cart[rq].key==="rx:profundo_ig"&&rxc!=="igtt")rxc="ig";var cod=r.codigo,n=0,lkTot=LK_TOT,lkMax=LK_MAX,lkSent=lkv.length>0;poll=setInterval(function(){n++;if(n>450){clearInterval(poll);poll=null;return}
 var x=new XMLHttpRequest();x.open("GET",API+"?acao=status&codigo="+encodeURIComponent(cod),true);
 x.onreadystatechange=function(){if(x.readyState!==4)return;var q=null;try{q=JSON.parse(x.responseText)}catch(e){}if(!q)return;
-if(q.status==="pago"){clearInterval(poll);poll=null;fbt('track','Purchase',{content_ids:ids,content_type:'product',value:Number(q.total)||vtot,currency:'BRL'},{eventID:'purchase_'+cod});$("pxwait").style.display="none";$("pok").style.display="block";$("pokbtn").href="https://reposicaowecare.com.br";pkShow(cod,lkTot,lkMax,lkSent);if(rxc&&window.rxpShow)rxpShow(cod,rxc);cart.length=0;upd()}
+if(q.status==="pago"){clearInterval(poll);poll=null;window._pxs=window._pxs||{};if(!window._pxs[cod]&&lsGet('wc_px_'+cod)!=='1'){window._pxs[cod]=1;lsSet('wc_px_'+cod,'1');fbt('track','Purchase',{content_ids:ids,content_type:'product',value:Number(q.total)||vtot,currency:'BRL'},{eventID:'purchase_'+cod});}$("pxwait").style.display="none";$("pok").style.display="block";$("pokbtn").href="https://reposicaowecare.com.br";pkShow(cod,lkTot,lkMax,lkSent);if(rxc&&window.rxpShow)rxpShow(cod,rxc);cart.length=0;upd()}
 else if(q.status==="expirado"||q.status==="cancelado"){clearInterval(poll);poll=null;$("pst").textContent="Este Pix expirou. Feche e gere um novo."}};x.send()},4000)})};
 function cpix(e){if(e)e.preventDefault();var t=$("ppx").textContent,m=$("pcm");
 function ok(){m.textContent="C\u00f3digo copiado!";setTimeout(function(){m.textContent=""},1800)}
