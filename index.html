@@ -2696,7 +2696,7 @@ all();if(mq.addEventListener)mq.addEventListener("change",all);else mq.addListen
 #mcv .mcbx h3{margin:0 0 6px;font-size:22px;color:#f3e3bd}
 #mcv .mcbx p{margin:0 0 12px;font-size:15px;color:#bdb6a6;line-height:1.4}
 #mcv .mcf{display:block;margin:0}
-#mcv .mcf input{width:100%;box-sizing:border-box;padding:16px;font-size:17px;border:1px solid rgba(217,180,90,.45);border-radius:14px;background:#1f1f1a;margin-bottom:12px}
+#mcv .mcf input{text-transform:none;width:100%;box-sizing:border-box;padding:16px;font-size:17px;border:1px solid rgba(217,180,90,.45);border-radius:14px;background:#1f1f1a;margin-bottom:12px}
 #mcv .mcf button,#mcv .mcb2{display:block;width:100%;margin:0;padding:15px;border-radius:14px;border:2px solid #d9b45a;background:linear-gradient(180deg,#b81c2c,#7d1020);color:#fff;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 0 14px rgba(217,180,90,.3)}
 #mcv .mcb2{margin-top:14px}
 #mcv .mcr b{font-size:20px;color:#f3e3bd}
@@ -2720,6 +2720,10 @@ all();if(mq.addEventListener)mq.addEventListener("change",all);else mq.addListen
  .vc .vn{font-size:16px}
  .vc .vver:hover{filter:brightness(1.15)}
  #zmin img.zbig{width:auto;max-width:100%;max-height:74vh;margin:0 auto}
+}
+/*v58-viral-cabe-na-tela*/
+@media (max-width:899px){
+ .vc img.vz{width:auto;max-width:100%;max-height:calc(100vh - 340px);max-height:calc(100svh - 340px);margin:0 auto}
 }
 </style><script>/* ===== Raio-X Profundo comprado no carrinho: pedir o @, gerar na hora, entregar na página com PDF ===== */
 (function(){
@@ -2863,7 +2867,7 @@ window.rxpShow=function(cod,plano){R.cod=cod;R.plano=plano||"igtt";var pi=docume
   if(r.plano_comprado&&!plano)R.plano=r.plano_comprado;
   if(r.enviado&&r.acesso){R.tok=r.acesso;R.ig=r.perfil_ig||R.ig;aguarda(!!r.perfil_tiktok)}else form()})};
 })();
-</script><div id="mcv"><div class="mci"><div class="mctop"><button type="button" class="mcvb" id="mcvolta">&larr; Voltar à loja</button><button type="button" class="mcx" id="mcx" aria-label="Fechar">&times;</button></div><h2>Minhas compras</h2><div class="mcs">Acompanhe os seus pedidos e acesse o seu Raio-X Profundo.</div><div class="mctabs"><button type="button" id="mct1" class="on">Em andamento (0)</button><button type="button" id="mct2">Entregues (0)</button></div><div id="mcl1"></div><div id="mcl2" style="display:none"></div><div class="mcvz" id="mcvz"><span class="mcgift"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><defs><linearGradient id="mcg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dca0"/><stop offset="1" stop-color="#b8892f"/></linearGradient></defs><rect x="8" y="26" width="40" height="28" rx="3" fill="url(#mcg1)"/><rect x="5" y="19" width="46" height="10" rx="3" fill="#e9c776"/><rect x="25" y="19" width="6" height="35" fill="#c4202e"/><path d="M28 19c-9-2-14-12-6-13 6-1 9 7 6 13zM28 19c9-2 14-12 6-13-6-1-9 7-6 13z" fill="#d4202f"/><circle cx="46" cy="44" r="9" fill="#2a1f1a" stroke="#f3dca0" stroke-width="3"/><path d="M52 51l8 8" stroke="#f3dca0" stroke-width="4" stroke-linecap="round"/></svg></span><span id="mcvzt"></span></div><div class="mcbx"><h3>Não vê o seu pedido?</h3><p>Digite o código do pedido que você recebeu na compra:</p><div class="mcf"><input id="mcc" maxlength="12" placeholder="Código do pedido" autocomplete="off"><button type="button" id="mcbusca">Buscar pedido</button></div><div class="mce" id="mce"></div></div></div></div></div>
+</script><div id="mcv"><div class="mci"><div class="mctop"><button type="button" class="mcvb" id="mcvolta">&larr; Voltar à loja</button><button type="button" class="mcx" id="mcx" aria-label="Fechar">&times;</button></div><h2>Minhas compras</h2><div class="mcs">Acompanhe os seus pedidos e acesse o seu Raio-X Profundo.</div><div class="mctabs"><button type="button" id="mct1" class="on">Em andamento (0)</button><button type="button" id="mct2">Entregues (0)</button></div><div id="mcl1"></div><div id="mcl2" style="display:none"></div><div class="mcvz" id="mcvz"><span class="mcgift"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><defs><linearGradient id="mcg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dca0"/><stop offset="1" stop-color="#b8892f"/></linearGradient></defs><rect x="8" y="26" width="40" height="28" rx="3" fill="url(#mcg1)"/><rect x="5" y="19" width="46" height="10" rx="3" fill="#e9c776"/><rect x="25" y="19" width="6" height="35" fill="#c4202e"/><path d="M28 19c-9-2-14-12-6-13 6-1 9 7 6 13zM28 19c9-2 14-12 6-13-6-1-9 7-6 13z" fill="#d4202f"/><circle cx="46" cy="44" r="9" fill="#2a1f1a" stroke="#f3dca0" stroke-width="3"/><path d="M52 51l8 8" stroke="#f3dca0" stroke-width="4" stroke-linecap="round"/></svg></span><span id="mcvzt"></span></div><div class="mcbx"><h3>Não vê o seu pedido?</h3><p>A busca é feita pelo número de telefone cadastrado na compra:</p><div class="mcf"><input id="mcc" type="tel" inputmode="tel" maxlength="20" placeholder="(11) 99999-9999" autocomplete="tel"><button type="button" id="mcbusca">Buscar por Telefone</button></div><div class="mce" id="mce"></div></div></div></div></div>
 <script>(function(){
 function g(i){return document.getElementById(i)}
 var API2="https://emokgiirltpbucyrzjxy.supabase.co/functions/v1/";
@@ -2874,7 +2878,8 @@ var PRE=!/(^|\.)lojawecare\.com\.br$/.test(location.hostname||"");
 function badge(st){var m={pago:["Pago","g1"],em_andamento:["Em andamento","g1"],entregue:["Entregue","g1"],aguardando_pagamento:["Aguardando pagamento","g2"],expirado:["Pix expirado","g3"],cancelado:["Cancelado","g3"],estornado:["Estornado","g3"]};var x=m[st]||[st||"...","g2"];return '<span class="mcg '+x[1]+'">'+x[0]+'</span>'}
 function brl(v){return "R$ "+Number(v||0).toFixed(2).replace(".",",")}
 function dt(t){try{return new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
-function card(o){var d=document.createElement("div");d.className="mco";d.innerHTML='<div class="mcr"><b>Pedido #'+o.c+'</b><span data-b>...</span></div><div class="mcd">'+(o.t?"Realizado em "+dt(o.t)+" · ":"")+(o.v?brl(o.v):"")+'</div><div data-x></div><button type="button" class="mcdet">Ver detalhes do pedido &rsaquo;</button><div class="mcdx"></div>';
+var RID=0;
+function card(o,rid){var d=document.createElement("div");d.className="mco";d.innerHTML='<div class="mcr"><b>Pedido #'+o.c+'</b><span data-b>...</span></div><div class="mcd">'+(o.t?"Realizado em "+dt(o.t)+" · ":"")+(o.v?brl(o.v):"")+'</div><div data-x></div><button type="button" class="mcdet">Ver detalhes do pedido &rsaquo;</button><div class="mcdx"></div>';
  var dx=d.querySelector(".mcdx");d.querySelector(".mcdet").onclick=function(){var ab=dx.style.display==="block";dx.style.display=ab?"none":"block";this.innerHTML=ab?"Ver detalhes do pedido &rsaquo;":"Ocultar detalhes &lsaquo;"};
  get("loja-api?acao=status&codigo="+encodeURIComponent(o.c),function(st,r){var b=d.querySelector("[data-b]");if(!r||!r.status){b.innerHTML=badge("");return}b.innerHTML=badge(r.status);
   if(!o.v&&r.total){d.querySelector(".mcd").textContent=(o.t?"Realizado em "+dt(o.t)+" · ":"")+brl(r.total)}
@@ -2883,24 +2888,33 @@ function card(o){var d=document.createElement("div");d.className="mco";d.innerHT
   if(r.status==="pago"||r.status==="em_andamento"||r.status==="entregue"){get("loja-raiox-pago?acao=estado&codigo="+encodeURIComponent(o.c),function(s2,e){
    if(e&&e.ok&&e.tem_raiox){var bt=document.createElement("button");bt.type="button";bt.className="mcb2";bt.innerHTML=(e.enviado?"Acessar Raio-X Profundo":"Fazer meu Raio-X Profundo")+" &#8599;";
     bt.onclick=function(){g("mcv").style.display="none";abre(o.c,e.plano_comprado)};d.querySelector("[data-x]").appendChild(bt);if(e.enviado)entregue=true}
-   vai(d,entregue)});return}
-  vai(d,false)});
+   vai(d,entregue,rid)});return}
+  vai(d,false,rid)});
  return d}
-function vai(d,ent){g(ent?"mcl2":"mcl1").appendChild(d);cont()}
+function vai(d,ent,rid){if(rid!==RID)return;g(ent?"mcl2":"mcl1").appendChild(d);cont()}
 function cont(){var n1=g("mcl1").children.length,n2=g("mcl2").children.length;g("mct1").textContent="Em andamento ("+n1+")";g("mct2").textContent="Entregues ("+n2+")";aba(ABA)}
 var ABA=1;
 function aba(n){ABA=n;g("mcl1").style.display=n===1?"block":"none";g("mcl2").style.display=n===2?"block":"none";g("mct1").className=n===1?"on":"";g("mct2").className=n===2?"on":"";
  var vazio=!g(n===1?"mcl1":"mcl2").children.length;g("mcvz").style.display=vazio?"flex":"none";g("mcvzt").textContent=n===1?"Seus pedidos e acesso ao Raio-X Profundo aparecerão aqui assim que forem efetuados.":"Seus pedidos entregues aparecerão aqui."}
 function abre(c,plano){g("payf").style.display="none";g("pixv").style.display="block";g("pxwait").style.display="none";g("pok").style.display="block";g("pay").style.display="block";g("paytt").textContent="Pedido "+c;if(window.rxpShow)rxpShow(c,plano)}
-function mostra(){g("mcl1").innerHTML="";g("mcl2").innerHTML="";var a=lista();
+function mostra(){RID++;var rid=RID;g("mcl1").innerHTML="";g("mcl2").innerHTML="";var a=lista();
  if(PRE&&!a.some(function(o){return o.c==="BA06AC7E"}))a.unshift({c:"BA06AC7E",t:Date.now()-3600000,v:39.9});
- cont();a.forEach(function(o){card(o)})}
+ cont();a.forEach(function(o){card(o,rid)})}
 g("mct1").onclick=function(){aba(1)};g("mct2").onclick=function(){aba(2)};
 g("mcbtn").onclick=function(){g("mce").textContent="";mostra();g("mcv").style.display="block"};
 g("mcx").onclick=g("mcvolta").onclick=function(){g("mcv").style.display="none"};
-g("mcbusca").onclick=function(){var c=(g("mcc").value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.length<6){g("mce").textContent="Digite o código completo do pedido.";return}
- get("loja-api?acao=status&codigo="+c,function(st,r){if(st!==200||!r||!r.codigo){g("mce").textContent="Não encontramos esse pedido. Confira o código.";return}
-  g("mce").textContent="";var a=lista().filter(function(o){return o.c!==r.codigo});a.unshift({c:r.codigo,t:0,v:Number(r.total)||0});salva(a);g("mcc").value="";mostra()})};
+function tel(){return(g("mcc").value||"").replace(/\D/g,"")}
+function buscaTel(t,auto){get2("loja-meus-pedidos",{telefone:t},function(st,r){
+  if(st===429){if(!auto)g("mce").textContent=(r&&r.msg)||"Muitas buscas. Tente em alguns minutos.";return}
+  if(st!==200||!r||!r.ok){if(!auto)g("mce").textContent=(r&&r.msg)||"Não foi possível buscar agora. Tente de novo.";return}
+  if(!r.pedidos.length){if(!auto)g("mce").textContent="Não encontramos pedidos para esse telefone. Confira o número com DDD.";return}
+  g("mce").textContent="";try{localStorage.setItem("wc_tel",t)}catch(e){}
+  var a=lista();r.pedidos.forEach(function(p){a=a.filter(function(o){return o.c!==p.codigo});a.push({c:p.codigo,t:Date.parse(p.criado_em)||0,v:Number(p.total)||0})});
+  a.sort(function(x,y){return(y.t||0)-(x.t||0)});salva(a);mostra()})}
+function get2(fn,corpo,cb){var x=new XMLHttpRequest();x.open("POST",API2+fn,true);x.setRequestHeader("content-type","application/json");x.onreadystatechange=function(){if(x.readyState!==4)return;var r=null;try{r=JSON.parse(x.responseText)}catch(e){}cb(x.status,r)};x.send(JSON.stringify(corpo))}
+g("mcc").oninput=function(){var d=this.value.replace(/\D/g,"").slice(0,11),o=d;if(d.length>2)o="("+d.slice(0,2)+") "+d.slice(2,d.length>10?7:6)+(d.length>(d.length>10?7:6)?"-"+d.slice(d.length>10?7:6):"");this.value=o};
+g("mcbusca").onclick=function(){var t=tel();if(t.length<10){g("mce").textContent="Digite o telefone com DDD.";return}g("mce").textContent="";buscaTel(t,false)};
+g("mcbtn").addEventListener("click",function(){var t="";try{t=localStorage.getItem("wc_tel")||""}catch(e){}if(t){g("mcc").value=t;g("mcc").oninput();buscaTel(t,true)}});
 })();</script><script>(function(){
 var q=document.querySelectorAll("#rp .rpq");if(q.length<2)return;
 function pick(key,nome,sub,preco){
